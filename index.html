@@ -1,0 +1,763 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F7F8F4">
+<title>Building Summary · ESL Level 1</title>
+<style>
+:root{--bg:#F7F8F4;--white:#fff;--ink:#24312E;--muted:#53645d;--green:#287653;--dark:#216747;--light:#E8F1E8;--neutral:#F1F5EF;--evidence:#DCEEDC;--track:#E5EDE4;--line:#D8E2D7;--disabled:#DDE4DD;--red:#A35343;--red-bg:#F9EDE8;--amber:#886B33;--amber-bg:#FAF3E2;--shadow:0 4px 8px #24312e09; font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);font-size:16px}
+*{box-sizing:border-box}body{margin:0;min-height:100vh}button,input{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--green);outline-offset:4px} [hidden]{display:none!important}h1,h2,h3,p{margin:0}h1{font-size:clamp(2rem,3.4vw,2.75rem);line-height:1.15;letter-spacing:-.035em;font-weight:750}h2{font-size:1.35rem;letter-spacing:-.018em;line-height:1.35}h3{font-size:1.03rem;line-height:1.45}p{line-height:1.6} .shell{width:min(1120px,calc(100% - 64px));margin:auto}.header{width:min(1160px,calc(100% - 40px));margin:18px auto 0;padding:14px 24px;background:var(--white);border-radius:18px;display:grid;grid-template-columns:1fr minmax(100px,1.45fr) 1fr;gap:22px;align-items:center}.brand{display:flex;align-items:center;gap:11px;font-weight:750;font-size:1.13rem;letter-spacing:-.025em;white-space:nowrap}.diamond{width:13px;height:13px;transform:rotate(45deg);border-radius:2px;background:var(--green);flex:none}.progress{height:9px;background:var(--track);border-radius:20px;overflow:hidden}.progress-fill{height:100%;border-radius:20px;background:#93B9A0;transition:width .22s ease}.counter{justify-self:end;color:var(--muted);font-size:.9rem;white-space:nowrap}.title{padding:22px 0 17px}.subtitle{margin-top:5px;color:var(--muted);font-size:1.04rem;min-height:1.6em}.card{background:var(--white);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}.passage{overflow:hidden;scroll-margin-top:20px}.card-label{background:var(--light);color:var(--dark);padding:11px 24px;font-size:.82rem;letter-spacing:.13em;font-weight:750}.passage-text{padding:19px 26px 24px;font-size:clamp(1.15rem,1.85vw,1.35rem);line-height:1.64;letter-spacing:-.009em;overflow-wrap:break-word}.passage-text mark{background:var(--evidence);color:inherit;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}.questions{margin-top:17px;padding:22px 26px}.questions h2{margin-bottom:5px}.question-list{list-style:none;padding:0;margin:5px 0 0}.question-list li{display:grid;grid-template-columns:46px 1fr;gap:17px;align-items:center;padding:15px 0;font-size:clamp(1.06rem,1.7vw,1.23rem);line-height:1.45}.question-list li+li{border-top:1px solid var(--track)}.num{display:inline-flex;align-items:center;justify-content:center;background:var(--light);color:var(--dark);font-size:.88rem;font-weight:750;border-radius:12px;min-height:32px}.hint{font-size:.96rem;color:var(--muted);padding:13px 0 0}.question-toggle{margin-top:13px;border:1px solid var(--line);border-radius:13px;background:var(--neutral)}summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:12px 18px;color:var(--dark);font-weight:650;list-style:none;min-height:48px}summary::-webkit-details-marker{display:none}summary::after{content:"";width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-right:4px}details[open] summary::after{transform:rotate(225deg)}.question-toggle .question-list{margin:0 18px 7px}.answer{margin-top:20px;scroll-margin-top:16px}.answer h2{margin-bottom:12px}fieldset{margin:0;border:0;padding:0;min-width:0}legend{padding:0;margin:0 0 13px;font-size:1.35rem;line-height:1.35;font-weight:700;letter-spacing:-.018em}.options{display:grid;gap:10px}.option{display:grid;grid-template-columns:22px 25px 1fr;gap:13px;align-items:center;background:var(--white);border:1.5px solid var(--line);border-radius:13px;padding:15px 18px;min-height:60px;cursor:pointer;font-size:1.06rem;line-height:1.45;transition:background .12s,border-color .12s}.option:hover{border-color:#93B9A0}.option.selected{background:var(--light);border-color:var(--green)}.option input{appearance:none;margin:0;width:20px;height:20px;border:1.5px solid #86978c;border-radius:50%;display:grid;place-items:center;background:#fff}.option input:checked{border-color:var(--green);border-width:2px}.option input:checked::before{content:"";width:10px;height:10px;background:var(--green);border-radius:50%}.letter{font-weight:750;color:var(--dark)}.action{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:22px 0 28px;margin-top:4px}.action p{font-size:.94rem;color:var(--muted)}.primary{border:0;border-radius:13px;background:var(--green);color:#fff;font-weight:750;min-height:49px;padding:12px 24px;min-width:205px;white-space:nowrap;box-shadow:0 2px 0 #16583d1c}.primary:hover:not(:disabled){background:var(--dark)}.primary:active:not(:disabled){transform:translateY(1px)}.primary:disabled{background:var(--disabled);color:#64736b;box-shadow:none}.feedback{margin-top:20px;scroll-margin-top:18px}.result{border-radius:13px;padding:15px 18px;display:flex;gap:12px;align-items:flex-start;background:var(--light);border:1px solid #c8decb;color:var(--dark)}.result.incorrect{background:var(--red-bg);border-color:#ecd5cd;color:#884435}.result-icon{font-weight:800;line-height:1.4;font-size:1.3rem}.result p{font-size:1.03rem;font-weight:650;line-height:1.5}.result .result-sub{display:block;font-size:.88rem;font-weight:500;margin-top:3px}.review-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:22px 0 11px}.back{font-size:.91rem;font-weight:650;color:var(--dark);text-underline-offset:4px;white-space:nowrap}.review-list{display:grid;gap:11px}.review{border-radius:14px;border:1px solid var(--line);background:#fff;overflow:hidden}.review-heading{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:11px 17px;font-size:.9rem;font-weight:700}.review.correct .review-heading{background:var(--light);color:var(--dark)}.review.contradiction .review-heading{background:var(--red-bg);color:#884435}.review.unsupported .review-heading{background:var(--amber-bg);color:#75581f}.your-choice{margin-left:auto;font-size:.78rem;font-weight:650}.review-body{padding:14px 18px 17px}.review-body h3{margin-bottom:7px}.review-body p{font-size:1rem}.detail{margin-top:8px;font-size:.94rem!important;color:var(--muted)}.detail strong{color:var(--ink)}.analysis{margin-top:18px;padding:22px 24px}.analysis h2{margin-bottom:11px}.key-list{margin:0 0 22px;display:grid;gap:0}.key-row{display:grid;grid-template-columns:122px 1fr;gap:12px;padding:11px 0;border-bottom:1px solid var(--track)}.key-row dt{font-weight:750;color:var(--dark);font-size:.94rem}.key-row dd{margin:0;line-height:1.55}.map-list{display:grid;gap:9px;margin-top:12px}.map-row{display:grid;grid-template-columns:145px minmax(0,1fr) 25px minmax(0,1fr);gap:12px;align-items:center;padding:12px;border-radius:12px;background:var(--neutral);line-height:1.5}.map-type{font-size:.82rem;color:var(--dark);font-weight:700}.map-source,.map-target{overflow-wrap:anywhere}.map-target{font-weight:650}.arrow{color:var(--green);text-align:center;font-weight:800}.complete{margin:clamp(45px,10vh,100px) auto;max-width:650px;text-align:center;padding:42px 28px}.complete-icon{display:grid;place-items:center;background:var(--light);color:var(--green);font-size:2rem;width:66px;height:66px;border-radius:50%;margin:0 auto 20px}.complete p{margin:14px auto;color:var(--muted)}.complete-count{background:var(--neutral);border-radius:12px;padding:16px;margin:24px 0;font-weight:700}.complete .primary{margin-top:10px}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.nojs{padding:20px;text-align:center}.fatal{padding:20px;color:#884435}.title h1:focus,.passage:focus,.answer:focus,.feedback:focus,.complete:focus{outline:none}
+@media(max-width:760px){.shell{width:calc(100% - 32px)}.header{width:calc(100% - 24px);margin:12px auto 0;padding:13px 15px;grid-template-columns:1fr auto;gap:10px 12px}.brand{font-size:1rem}.counter{font-size:.79rem}.progress{grid-row:2;grid-column:1/-1;height:7px}.title{padding:21px 0 15px}.subtitle{font-size:.98rem}.passage-text{padding:16px 19px 20px;font-size:1.15rem;line-height:1.66}.card-label{padding:10px 18px}.questions{padding:16px 18px}.question-list li{grid-template-columns:37px 1fr;gap:12px;padding:13px 0;font-size:1.06rem}.action{flex-direction:column;align-items:stretch;gap:10px;padding:18px 0 26px}.primary{width:100%;min-width:0;min-height:50px}.option{padding:13px 12px;grid-template-columns:20px 20px 1fr;gap:9px;font-size:1rem}.review-title{align-items:flex-start;flex-wrap:wrap}.review-body{padding:13px 15px 16px}.analysis{padding:18px 16px}.key-row{grid-template-columns:1fr;gap:5px}.map-row{grid-template-columns:minmax(0,1fr) 20px minmax(0,1fr);gap:9px;font-size:.95rem}.map-type{grid-column:1/-1}.result{padding:12px}.brand{white-space:normal}.counter{white-space:nowrap}.complete{padding:30px 18px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="header" aria-label="Exercise progress"><div class="brand"><span class="diamond" aria-hidden="true"></span>Building Summary</div><div class="progress" id="progress" role="progressbar" aria-label="Exercises completed" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><div class="progress-fill" id="progressFill"></div></div><span class="counter" id="counter">Exercise 1 of 10</span></header>
+<main class="shell" id="main">
+<div id="lesson">
+<section class="title"><h1 id="topic" tabindex="-1"></h1><p class="subtitle" id="subtitle"></p></section>
+<section id="passage" class="card passage" tabindex="-1" aria-labelledby="passageLabel" hidden><h2 class="card-label" id="passageLabel">Reading passage</h2><p class="passage-text" id="passageText"></p></section>
+<section id="questions" class="card questions" aria-labelledby="questionsTitle"><h2 id="questionsTitle">Keep these in mind</h2><ol class="question-list" id="questionList"></ol><p class="hint" id="questionHint">Look for the answers as you read. You do not need to type anything.</p></section>
+<details class="question-toggle" id="questionToggle" hidden><summary>Guiding questions · 3</summary><ol class="question-list" id="collapsedQuestions"></ol></details>
+<section class="answer" id="answer" tabindex="-1" aria-label="Choose a heading" hidden><fieldset><legend>Which heading best represents the main idea?</legend><div class="options" id="options"></div></fieldset></section>
+<section class="feedback" id="feedback" tabindex="-1" aria-label="Answer feedback" hidden><div class="result" id="result"><span class="result-icon" id="resultIcon" aria-hidden="true"></span><p id="resultText"></p></div><div class="review-title"><h2>Why each heading works or doesn't</h2><a class="back" href="#passage">↑ Back to passage</a></div><div id="reviews" class="review-list"></div><section class="card analysis" aria-labelledby="keyTitle"><h2 id="keyTitle">What did the WH questions reveal?</h2><dl class="key-list" id="keyList"></dl><h2 id="mappingTitle"></h2><div class="map-list" id="mapList"></div><p class="hint">The central meaning stays the same. The heading is broader than the details.</p></section></section>
+<div class="action"><p id="actionHint"></p><button class="primary" id="action" type="button">Read passage</button></div>
+</div>
+<section class="card complete" id="complete" tabindex="-1" hidden><div class="complete-icon" aria-hidden="true">✓</div><h1>Practice complete</h1><p id="completeMessage"></p><div class="complete-count" id="completeCount"></div><p>Keep practising how ideas connect, not just how words match.</p><button class="primary" id="restart" type="button">Start again</button></section>
+<p class="sr-only" role="status" id="announcement"></p>
+<noscript><p class="nojs">Enable JavaScript to use the interactive drill.</p></noscript>
+</main>
+<script type="application/json" id="exercise-data">
+[
+  {
+    "id": "01",
+    "topic": "Tea",
+    "passage": "In Bangladesh, small roadside tea stalls serve as popular gathering places for people from different backgrounds. Although these stalls generally offer a limited selection of refreshments, they are particularly busy in the late afternoon and evening. Customers often discuss politics, exchange local news and share personal experiences over a cup of tea. For many regular visitors, these informal gatherings are an important part of their daily lives.",
+    "questions": [
+      {
+        "question": "Where do people commonly gather to drink tea?",
+        "key": "Location",
+        "evidence": [
+          "small roadside tea stalls"
+        ]
+      },
+      {
+        "question": "When are these places particularly busy?",
+        "key": "Timeline",
+        "evidence": [
+          "late afternoon and evening"
+        ]
+      },
+      {
+        "question": "What activities do people engage in while drinking tea?",
+        "key": "Action",
+        "evidence": [
+          "discuss politics, exchange local news and share personal experiences"
+        ]
+      }
+    ],
+    "options": [
+      {
+        "id": "01-a",
+        "text": "The lack of social importance of local tea stalls",
+        "kind": "contradiction",
+        "explanation": "The passage says these gatherings are important in daily life. A lack of social importance directly opposes that meaning.",
+        "evidence": "important part of their daily lives"
+      },
+      {
+        "id": "01-b",
+        "text": "The role of neighbourhood gathering places in everyday social interaction",
+        "kind": "correct",
+        "explanation": "Daily lives = everyday; tea stalls belong to the category of neighbourhood gathering places; discussion and sharing are social interaction."
+      },
+      {
+        "id": "01-c",
+        "text": "The emotional benefits of visiting local tea stalls",
+        "kind": "unsupported",
+        "explanation": "The passage describes conversations and sharing, not how visitors feel or whether their mental well-being improves.",
+        "added": "Emotional benefits",
+        "category": "Emotion / psychological outcome"
+      }
+    ],
+    "correctId": "01-b",
+    "mappings": [
+      {
+        "type": "Equivalent expression",
+        "source": "daily lives",
+        "target": "everyday"
+      },
+      {
+        "type": "Umbrella category",
+        "source": "small roadside tea stalls",
+        "target": "neighbourhood gathering places"
+      },
+      {
+        "type": "Umbrella category",
+        "source": "discuss politics, exchange local news and share personal experiences",
+        "target": "social interaction"
+      }
+    ]
+  },
+  {
+    "id": "02",
+    "topic": "Rickshaws",
+    "passage": "In many urban areas of Bangladesh, rickshaws are particularly useful when narrow streets become congested. Although the fares may vary depending on the distance travelled, passengers often prefer them for short journeys because they can be hired directly from the roadside. Unlike larger vehicles, rickshaws can navigate relatively narrow residential streets. Their accessibility makes them a convenient means of local transport.",
+    "questions": [
+      {
+        "question": "Under what circumstances are rickshaws particularly useful?",
+        "key": "Condition",
+        "evidence": [
+          "when narrow streets become congested"
+        ]
+      },
+      {
+        "question": "Why do passengers prefer them for short journeys?",
+        "key": "Reason",
+        "evidence": [
+          "because they can be hired directly from the roadside"
+        ]
+      },
+      {
+        "question": "How do rickshaws differ from larger vehicles?",
+        "key": "Comparison",
+        "evidence": [
+          "rickshaws can navigate relatively narrow residential streets"
+        ]
+      }
+    ],
+    "options": [
+      {
+        "id": "02-a",
+        "text": "The affordability of local transport for low-income households",
+        "kind": "unsupported",
+        "explanation": "Fares may vary, but the passage does not say whether low-income households can afford them.",
+        "added": "affordability",
+        "category": "Financial condition"
+      },
+      {
+        "id": "02-b",
+        "text": "The practical advantages of small vehicles in urban travel",
+        "kind": "correct",
+        "explanation": "Convenient = practical; rickshaws are small vehicles; the heading captures their advantages in urban travel."
+      },
+      {
+        "id": "02-c",
+        "text": "The limited suitability of rickshaws for short journeys",
+        "kind": "contradiction",
+        "explanation": "Passengers prefer rickshaws for short journeys. Calling them unsuitable reverses this stated preference.",
+        "evidence": "prefer them for short journeys"
+      }
+    ],
+    "correctId": "02-b",
+    "mappings": [
+      {
+        "type": "Equivalent expression",
+        "source": "convenient",
+        "target": "practical"
+      },
+      {
+        "type": "Umbrella category",
+        "source": "rickshaws",
+        "target": "small vehicles"
+      },
+      {
+        "type": "Meaning preserved",
+        "source": "local transport",
+        "target": "urban travel"
+      }
+    ]
+  },
+  {
+    "id": "03",
+    "topic": "Eid",
+    "passage": "In the days leading up to Eid, many Bangladeshi families purchase new clothes and prepare traditional dishes. While shopping centres remain crowded until late in the evening, a considerable number of people leave the major cities to celebrate with relatives in their hometowns. These journeys, despite the inconvenience of crowded transport services, provide opportunities for family reunions. The festival therefore extends beyond religious observance to the strengthening of family relationships.",
+    "questions": [
+      {
+        "question": "When do families begin preparing for the celebration?",
+        "key": "Timeline",
+        "evidence": [
+          "In the days leading up to Eid"
+        ]
+      },
+      {
+        "question": "What preparations do they make?",
+        "key": "Action",
+        "evidence": [
+          "purchase new clothes and prepare traditional dishes"
+        ]
+      },
+      {
+        "question": "Why do family members travel to their hometowns?",
+        "key": "Purpose",
+        "evidence": [
+          "to celebrate with relatives in their hometowns"
+        ]
+      }
+    ],
+    "options": [
+      {
+        "id": "03-a",
+        "text": "The weakening of family relationships during religious festivals",
+        "kind": "contradiction",
+        "explanation": "Weakening family relationships is the opposite of strengthening them.",
+        "evidence": "strengthening of family relationships"
+      },
+      {
+        "id": "03-b",
+        "text": "The financial pressures associated with religious celebrations",
+        "kind": "unsupported",
+        "explanation": "The passage mentions purchases and travel, but does not say that families experience financial pressure.",
+        "added": "financial pressures",
+        "category": "Economic condition"
+      },
+      {
+        "id": "03-c",
+        "text": "The reinforcement of family bonds through festive traditions",
+        "kind": "correct",
+        "explanation": "Strengthening = reinforcement; family relationships = family bonds; Eid celebrations belong to festive traditions."
+      }
+    ],
+    "correctId": "03-c",
+    "mappings": [
+      {
+        "type": "Equivalent expression",
+        "source": "strengthening",
+        "target": "reinforcement"
+      },
+      {
+        "type": "Equivalent expression",
+        "source": "family relationships",
+        "target": "family bonds"
+      },
+      {
+        "type": "Umbrella category",
+        "source": "Eid",
+        "target": "festive traditions"
+      }
+    ]
+  },
+  {
+    "id": "04",
+    "topic": "Cricket",
+    "passage": "International cricket matches involving Bangladesh often attract considerable public attention. In neighbourhoods where access to television is limited, supporters may gather in local shops or other public spaces to follow the game. Although spectators differ in age and occupation, their shared interest in the national team frequently encourages conversation among people who might otherwise have little contact. Such occasions can create a temporary sense of unity within local communities.",
+    "questions": [
+      {
+        "question": "What event attracts considerable public attention?",
+        "key": "Occurrence",
+        "evidence": [
+          "International cricket matches involving Bangladesh"
+        ]
+      },
+      {
+        "question": "Where do supporters gather?",
+        "key": "Location",
+        "evidence": [
+          "local shops or other public spaces"
+        ]
+      },
+      {
+        "question": "What effect does the event have on social interaction?",
+        "key": "Effect",
+        "evidence": [
+          "encourages conversation",
+          "a temporary sense of unity"
+        ]
+      }
+    ],
+    "options": [
+      {
+        "id": "04-a",
+        "text": "The contribution of sporting events to social togetherness",
+        "kind": "correct",
+        "explanation": "Unity = togetherness; cricket matches are sporting events; the heading preserves the social effect."
+      },
+      {
+        "id": "04-b",
+        "text": "The separation of social groups during national sporting events",
+        "kind": "contradiction",
+        "explanation": "The passage describes unity. Separation reverses this social effect.",
+        "evidence": "temporary sense of unity"
+      },
+      {
+        "id": "04-c",
+        "text": "The influence of international sport on young people's career ambitions",
+        "kind": "unsupported",
+        "explanation": "The passage describes social unity, not young people’s career plans.",
+        "added": "career ambitions",
+        "category": "Intention / career outcome"
+      }
+    ],
+    "correctId": "04-a",
+    "mappings": [
+      {
+        "type": "Equivalent expression",
+        "source": "unity",
+        "target": "togetherness"
+      },
+      {
+        "type": "Umbrella category",
+        "source": "International cricket matches",
+        "target": "sporting events"
+      },
+      {
+        "type": "Meaning preserved",
+        "source": "encourages conversation",
+        "target": "social togetherness"
+      }
+    ]
+  },
+  {
+    "id": "05",
+    "topic": "Markets",
+    "passage": "Traditional markets in Bangladesh attract customers from a wide range of economic backgrounds. Unlike supermarkets, where most products are sold at fixed prices, many traditional markets allow buyers to negotiate directly with sellers. Although these markets can become crowded and uncomfortable during periods of heavy rainfall, customers continue to visit them because of the flexibility they offer in purchasing fresh produce. Direct interaction between buyers and sellers remains a distinctive feature of this form of shopping.",
+    "questions": [
+      {
+        "question": "Who purchases goods from traditional markets?",
+        "key": "Identity",
+        "evidence": [
+          "customers from a wide range of economic backgrounds"
+        ]
+      },
+      {
+        "question": "How do traditional markets differ from supermarkets?",
+        "key": "Comparison",
+        "evidence": [
+          "fixed prices",
+          "negotiate directly with sellers"
+        ]
+      },
+      {
+        "question": "Why do customers continue to visit traditional markets?",
+        "key": "Reason",
+        "evidence": [
+          "because of the flexibility they offer in purchasing fresh produce"
+        ]
+      }
+    ],
+    "options": [
+      {
+        "id": "05-a",
+        "text": "The disappearance of price negotiation in traditional retail",
+        "kind": "contradiction",
+        "explanation": "The passage says buyers can negotiate with sellers. Claiming negotiation has disappeared contradicts this.",
+        "evidence": "negotiate directly with sellers"
+      },
+      {
+        "id": "05-b",
+        "text": "The contribution of traditional markets to household savings",
+        "kind": "unsupported",
+        "explanation": "Negotiation is mentioned, but the passage does not say how much households save or whether they save money at all.",
+        "added": "household savings",
+        "category": "Financial outcome"
+      },
+      {
+        "id": "05-c",
+        "text": "The appeal of flexible purchasing arrangements in local retail",
+        "kind": "correct",
+        "explanation": "Purchasing = buying; flexibility is preserved; traditional markets belong to local retail."
+      }
+    ],
+    "correctId": "05-c",
+    "mappings": [
+      {
+        "type": "Equivalent expression",
+        "source": "flexibility",
+        "target": "flexible purchasing arrangements"
+      },
+      {
+        "type": "Umbrella category",
+        "source": "Traditional markets",
+        "target": "local retail"
+      },
+      {
+        "type": "Meaning preserved",
+        "source": "negotiate directly with sellers",
+        "target": "flexible purchasing arrangements"
+      }
+    ]
+  },
+  {
+    "id": "06",
+    "topic": "Mobile",
+    "passage": "Mobile financial services have transformed the way many people in Bangladesh transfer money. Rather than travelling to a bank, users can complete transactions through mobile applications or authorised agents, including those operating from small neighbourhood shops. However, individuals who disclose their personal identification numbers to unfamiliar callers may be vulnerable to fraud. The convenience of these services therefore needs to be accompanied by appropriate security awareness.",
+    "questions": [
+      {
+        "question": "What has changed in the way people transfer money?",
+        "key": "Change",
+        "evidence": [
+          "Mobile financial services have transformed the way many people in Bangladesh transfer money"
+        ]
+      },
+      {
+        "question": "How are these transactions carried out?",
+        "key": "Method",
+        "evidence": [
+          "through mobile applications or authorised agents"
+        ]
+      },
+      {
+        "question": "Under what circumstances do users need to be cautious?",
+        "key": "Condition",
+        "evidence": [
+          "individuals who disclose their personal identification numbers to unfamiliar callers"
+        ]
+      }
+    ],
+    "options": [
+      {
+        "id": "06-a",
+        "text": "The benefits and security concerns of digital payment services",
+        "kind": "correct",
+        "explanation": "Convenience is a benefit and vulnerability to fraud is a security concern; mobile transactions belong to digital payment services."
+      },
+      {
+        "id": "06-b",
+        "text": "The elimination of financial risks through mobile transactions",
+        "kind": "contradiction",
+        "explanation": "The passage identifies a risk of fraud. Elimination of financial risks claims that this risk no longer exists.",
+        "evidence": "vulnerable to fraud"
+      },
+      {
+        "id": "06-c",
+        "text": "The effect of digital payments on household spending habits",
+        "kind": "unsupported",
+        "explanation": "The passage describes convenience and security, not changes in household spending habits.",
+        "added": "household spending habits",
+        "category": "Behavioural outcome"
+      }
+    ],
+    "correctId": "06-a",
+    "mappings": [
+      {
+        "type": "Equivalent expression",
+        "source": "convenience",
+        "target": "benefits"
+      },
+      {
+        "type": "Umbrella category",
+        "source": "Mobile financial services",
+        "target": "digital payment services"
+      },
+      {
+        "type": "Meaning preserved",
+        "source": "vulnerable to fraud",
+        "target": "security concerns"
+      }
+    ]
+  },
+  {
+    "id": "07",
+    "topic": "Monsoon",
+    "passage": "During the monsoon months, heavy rainfall can disrupt daily travel in parts of Bangladesh. Pedestrians in areas where drainage is inadequate may encounter waterlogged streets, even after the rain has stopped. Although umbrellas and waterproof clothing provide some protection, many commuters choose alternative routes or allow additional time for their journeys. These adjustments help people manage the difficulties associated with seasonal weather conditions.",
+    "questions": [
+      {
+        "question": "During which period do heavy rains affect daily travel?",
+        "key": "Timeline",
+        "evidence": [
+          "During the monsoon months"
+        ]
+      },
+      {
+        "question": "What difficulties do pedestrians experience?",
+        "key": "Condition",
+        "evidence": [
+          "waterlogged streets"
+        ]
+      },
+      {
+        "question": "What adjustments do people make to their travel routines?",
+        "key": "Action",
+        "evidence": [
+          "choose alternative routes or allow additional time for their journeys"
+        ]
+      }
+    ],
+    "options": [
+      {
+        "id": "07-a",
+        "text": "The absence of travel difficulties during seasonal rainfall",
+        "kind": "contradiction",
+        "explanation": "The passage describes travel disruption. Claiming there are no difficulties contradicts it.",
+        "evidence": "disrupt daily travel"
+      },
+      {
+        "id": "07-b",
+        "text": "The adaptation of daily travel routines to adverse weather",
+        "kind": "correct",
+        "explanation": "Adjustments = adaptation; heavy monsoon rain belongs to adverse weather; the heading captures the response to difficulties."
+      },
+      {
+        "id": "07-c",
+        "text": "The emotional effects of prolonged rainfall on commuters",
+        "kind": "unsupported",
+        "explanation": "The passage describes travel difficulties and adjustments, not how commuters feel.",
+        "added": "emotional effects",
+        "category": "Emotion / psychological outcome"
+      }
+    ],
+    "correctId": "07-b",
+    "mappings": [
+      {
+        "type": "Equivalent expression",
+        "source": "adjustments",
+        "target": "adaptation"
+      },
+      {
+        "type": "Umbrella category",
+        "source": "heavy rainfall",
+        "target": "adverse weather"
+      },
+      {
+        "type": "Meaning preserved",
+        "source": "choose alternative routes or allow additional time for their journeys",
+        "target": "adaptation of daily travel routines"
+      }
+    ]
+  },
+  {
+    "id": "08",
+    "topic": "Books",
+    "passage": "Every February, the Amar Ekushey Book Fair brings publishers, writers and readers together in Dhaka. Visitors explore newly published books, meet authors and attend literary discussions, while some publishers display works that are difficult to find in ordinary bookshops. Although commercial activities form an important part of the event, the fair also encourages engagement with Bengali literature. Its cultural significance therefore extends beyond the sale of books.",
+    "questions": [
+      {
+        "question": "What annual event takes place in February?",
+        "key": "Occurrence",
+        "evidence": [
+          "the Amar Ekushey Book Fair"
+        ]
+      },
+      {
+        "question": "What do visitors do at the event?",
+        "key": "Action",
+        "evidence": [
+          "explore newly published books, meet authors and attend literary discussions"
+        ]
+      },
+      {
+        "question": "What does the event help promote?",
+        "key": "Purpose",
+        "evidence": [
+          "engagement with Bengali literature"
+        ]
+      }
+    ],
+    "options": [
+      {
+        "id": "08-a",
+        "text": "The promotion of literary culture through a public event",
+        "kind": "correct",
+        "explanation": "Encourages = promotes; the book fair belongs to public events; literary culture captures engagement with literature."
+      },
+      {
+        "id": "08-b",
+        "text": "The influence of literary festivals on students' academic performance",
+        "kind": "unsupported",
+        "explanation": "The passage discusses literary engagement, not students’ academic results.",
+        "added": "academic performance",
+        "category": "Educational outcome"
+      },
+      {
+        "id": "08-c",
+        "text": "The exclusively commercial purpose of the annual book fair",
+        "kind": "contradiction",
+        "explanation": "The passage says the fair has cultural significance beyond sales. An exclusively commercial purpose rules that out.",
+        "evidence": "extends beyond the sale of books"
+      }
+    ],
+    "correctId": "08-a",
+    "mappings": [
+      {
+        "type": "Equivalent expression",
+        "source": "encourages",
+        "target": "promotion"
+      },
+      {
+        "type": "Umbrella category",
+        "source": "Amar Ekushey Book Fair",
+        "target": "public event"
+      },
+      {
+        "type": "Meaning preserved",
+        "source": "engagement with Bengali literature",
+        "target": "literary culture"
+      }
+    ]
+  },
+  {
+    "id": "09",
+    "topic": "Clothing",
+    "passage": "Lightweight cotton garments are a common choice among people in Bangladesh during periods of high temperatures. Although heavier fabrics may be preferred for certain formal occasions, cotton generally allows greater air circulation around the body. This characteristic, together with its ability to absorb moisture, makes cotton clothing comfortable in warm and humid conditions. The suitability of particular fabrics is therefore closely connected to the local climate.",
+    "questions": [
+      {
+        "question": "What characteristics make cotton clothing suitable for everyday use?",
+        "key": "Description",
+        "evidence": [
+          "greater air circulation",
+          "ability to absorb moisture"
+        ]
+      },
+      {
+        "question": "How does cotton clothing compare with heavier fabrics?",
+        "key": "Comparison",
+        "evidence": [
+          "cotton generally allows greater air circulation around the body"
+        ]
+      },
+      {
+        "question": "Why do people prefer cotton during hot weather?",
+        "key": "Reason",
+        "evidence": [
+          "makes cotton clothing comfortable in warm and humid conditions"
+        ]
+      }
+    ],
+    "options": [
+      {
+        "id": "09-a",
+        "text": "The environmental benefits of producing natural fabrics",
+        "kind": "unsupported",
+        "explanation": "The passage describes comfort and climate, not the environmental impact of producing fabrics.",
+        "added": "environmental benefits",
+        "category": "Environmental outcome"
+      },
+      {
+        "id": "09-b",
+        "text": "The influence of clothing preferences on local weather conditions",
+        "kind": "contradiction",
+        "explanation": "The paragraph explains how climate affects the suitability of fabrics. The heading reverses that relationship by making clothing choices affect the weather.",
+        "evidence": "closely connected to the local climate"
+      },
+      {
+        "id": "09-c",
+        "text": "The relationship between climatic conditions and fabric selection",
+        "kind": "correct",
+        "explanation": "Choice = selection; cotton belongs to fabrics; the heading preserves the climate-clothing relationship."
+      }
+    ],
+    "correctId": "09-c",
+    "mappings": [
+      {
+        "type": "Equivalent expression",
+        "source": "choice",
+        "target": "selection"
+      },
+      {
+        "type": "Umbrella category",
+        "source": "cotton",
+        "target": "fabric"
+      },
+      {
+        "type": "Equivalent expression",
+        "source": "local climate",
+        "target": "climatic conditions"
+      }
+    ]
+  },
+  {
+    "id": "10",
+    "topic": "Language",
+    "passage": "International Mother Language Day is observed on 21 February, a date of particular historical significance to Bangladesh. It commemorates the Language Movement of 1952, during which demonstrators demanded recognition of Bengali as a state language. Although the observance originated from a specific historical struggle, its significance now extends beyond national boundaries. It promotes awareness of linguistic diversity and the importance of preserving mother languages throughout the world.",
+    "questions": [
+      {
+        "question": "When is International Mother Language Day observed?",
+        "key": "Timeline",
+        "evidence": [
+          "21 February"
+        ]
+      },
+      {
+        "question": "Why is this date historically significant to Bangladesh?",
+        "key": "Reason",
+        "evidence": [
+          "the Language Movement of 1952, during which demonstrators demanded recognition of Bengali as a state language"
+        ]
+      },
+      {
+        "question": "What broader principle does the observance promote?",
+        "key": "Significance",
+        "evidence": [
+          "awareness of linguistic diversity and the importance of preserving mother languages"
+        ]
+      }
+    ],
+    "options": [
+      {
+        "id": "10-a",
+        "text": "The restriction of language commemorations to national concerns",
+        "kind": "contradiction",
+        "explanation": "The passage says the observance extends beyond national boundaries. Restricting it to national concerns contradicts that scope.",
+        "evidence": "extends beyond national boundaries"
+      },
+      {
+        "id": "10-b",
+        "text": "The international recognition of linguistic diversity through historical remembrance",
+        "kind": "correct",
+        "explanation": "Commemorates = remembrance; Bengali is a specific language within the broader category of linguistic diversity; international scope is preserved."
+      },
+      {
+        "id": "10-c",
+        "text": "The economic advantages of preserving minority languages",
+        "kind": "unsupported",
+        "explanation": "The passage describes language preservation, not its economic advantages.",
+        "added": "economic advantages",
+        "category": "Economic outcome"
+      }
+    ],
+    "correctId": "10-b",
+    "mappings": [
+      {
+        "type": "Equivalent expression",
+        "source": "commemorates",
+        "target": "remembrance"
+      },
+      {
+        "type": "Umbrella category",
+        "source": "Bengali",
+        "target": "linguistic diversity"
+      },
+      {
+        "type": "Equivalent expression",
+        "source": "throughout the world",
+        "target": "international"
+      }
+    ]
+  }
+]</script>
+<script>
+'use strict';
+(() => {
+ const $=id=>document.getElementById(id);
+ const exercises=JSON.parse($('exercise-data').textContent);
+ const total=exercises.length;
+ const labels={correct:'Correct heading · Meaning preserved',contradiction:'Contradiction',unsupported:'Not stated'};
+ const letters='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+ const state={index:0,phase:'before',order:[],selected:null,completed:0};
+ const current=()=>exercises[state.index];
+ const node=(tag,cls,text)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el;};
+ const clear=el=>el.replaceChildren();
+ const show=(id,visible)=>{$(id).hidden=!visible;};
+ const announce=text=>{$('announcement').textContent=text;};
+ function shuffle(items){const a=items.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+ function focus(id,scroll=false){const el=$(id);el.focus({preventScroll:true});if(scroll)el.scrollIntoView({block:'start',behavior:'auto'});}
+ function progress(){const complete=state.phase==='complete';$('counter').textContent=complete?`${total} of ${total} complete`:`Exercise ${state.index+1} of ${total}`;$('progress').setAttribute('aria-valuemax',String(total));$('progress').setAttribute('aria-valuenow',String(state.completed));$('progress').setAttribute('aria-valuetext',`${state.completed} of ${total} completed`);$('progressFill').style.width=`${(complete?total:state.index+1)/total*100}%`;}
+ function setAction(text,hint,disabled=false){$('action').textContent=text;$('actionHint').textContent=hint;$('action').disabled=disabled;}
+ function buildQuestions(ex){for(const id of ['questionList','collapsedQuestions']){const list=$(id);clear(list);ex.questions.forEach((q,i)=>{const li=node('li');li.append(node('span','num',String(i+1).padStart(2,'0')),node('span','',q.question));list.append(li);});}}
+ function loadExercise(){const ex=current();state.phase='before';state.selected=null;state.order=shuffle(ex.options);$('topic').textContent=ex.topic;$('subtitle').textContent='Before reading, keep these three questions in mind.';$('passageText').textContent=ex.passage;buildQuestions(ex);$('questionToggle').open=false;show('lesson',true);show('complete',false);show('questions',true);show('questionHint',true);for(const id of ['passage','questionToggle','answer','feedback'])show(id,false);for(const id of ['options','reviews','keyList','mapList','resultText'])clear($(id));$('result').className='result';$('resultIcon').textContent='';setAction('Read passage','Step 1 · Read with a purpose');progress();}
+ function revealPassage(){state.phase='reading';$('subtitle').textContent='Read with a purpose. Look for the information in the passage.';show('passage',true);show('questionHint',false);setAction('See headings','The passage stays available in the next step.');focus('passage');window.scrollTo(0,0);announce('Reading passage revealed.');}
+ function revealHeadings(){state.phase='selecting';$('subtitle').textContent='Read the passage, then choose the heading that captures its main idea.';show('questions',false);show('questionToggle',true);$('questionToggle').open=false;show('answer',true);const list=$('options');clear(list);state.order.forEach((o,i)=>{const label=node('label','option');const radio=node('input');radio.type='radio';radio.name='heading';radio.value=o.id;radio.addEventListener('change',()=>select(o.id));label.append(radio,node('span','letter',letters[i]+'.'),node('span','',o.text));list.append(label);});setAction('Check answer','Choose one heading to continue.',true);focus('answer'); // Only scroll when the new section is outside the viewport.
+ if($('answer').getBoundingClientRect().top>window.innerHeight-160)$('answer').scrollIntoView({block:'start'});announce('Three heading choices revealed.');}
+ function select(id){if(state.phase!=='selecting'||!state.order.some(o=>o.id===id))return;state.selected=id;for(const label of $('options').children){const radio=label.querySelector('input');label.classList.toggle('selected',radio.value===id);radio.checked=radio.value===id;}setAction('Check answer','You can change your answer before checking.');}
+ function highlight(ex){const text=ex.passage;const phrases=[...ex.questions.flatMap(q=>q.evidence),...ex.mappings.map(m=>m.source),...ex.options.filter(o=>o.evidence).map(o=>o.evidence)];const lower=text.toLowerCase();const intervals=[];for(const phrase of phrases){let start=lower.indexOf(phrase.toLowerCase());while(start!==-1){intervals.push([start,start+phrase.length]);start=lower.indexOf(phrase.toLowerCase(),start+phrase.length);}}intervals.sort((a,b)=>a[0]-b[0]||b[1]-a[1]);const merged=[];for(const range of intervals){const prev=merged.at(-1);if(prev&&range[0]<=prev[1])prev[1]=Math.max(prev[1],range[1]);else merged.push(range.slice());}const p=$('passageText');clear(p);let cursor=0;for(const [start,end] of merged){p.append(document.createTextNode(text.slice(cursor,start)),node('mark','',text.slice(start,end)));cursor=end;}p.append(document.createTextNode(text.slice(cursor)));}
+ function review(ex){const list=$('reviews');clear(list);state.order.forEach((o,i)=>{const article=node('article',`review ${o.kind}`);article.dataset.optionId=o.id;const head=node('div','review-heading');head.append(node('span','',letters[i]+'.'),node('span','',labels[o.kind]));if(o.id===state.selected)head.append(node('span','your-choice','Your choice'));const body=node('div','review-body');body.append(node('h3','',o.text),node('p','',o.explanation));if(o.evidence){const p=node('p','detail');p.append(node('strong','','Passage evidence: '),document.createTextNode('“'+o.evidence+'”'));body.append(p);}if(o.category){const p=node('p','detail');p.append(node('strong','','Added information: '),document.createTextNode(o.added+' · '+o.category));body.append(p);}article.append(head,body);list.append(article);});const keys=$('keyList');clear(keys);ex.questions.forEach(q=>{const row=node('div','key-row');row.append(node('dt','',q.key),node('dd','',q.evidence.join(' · ')));keys.append(row);});const correctLetter=letters[state.order.findIndex(o=>o.id===ex.correctId)];$('mappingTitle').textContent=`Why ${correctLetter} is the best heading`;const maps=$('mapList');clear(maps);ex.mappings.forEach(m=>{const row=node('div','map-row');row.append(node('span','map-type',m.type),node('span','map-source',m.source),node('span','arrow','→'),node('span','map-target',m.target));maps.append(row);});}
+ function submit(){if(state.phase!=='selecting'||!state.selected)return;const ex=current();const correct=state.order.find(o=>o.id===ex.correctId);const letter=letters[state.order.indexOf(correct)];const right=state.selected===ex.correctId;state.phase='submitted';state.completed=state.index+1;progress();$('subtitle').textContent='Review the evidence and see why each heading works or does not work.';for(const input of $('options').querySelectorAll('input'))input.disabled=true;show('answer',false);highlight(ex);$('result').className=right?'result':'result incorrect';$('resultIcon').textContent=right?'✓':'↗';$('resultText').textContent=`${right?'Correct —':'Not quite. Best heading:'} ${letter}. ${correct.text}`;$('resultText').append(node('span','result-sub','Review all three explanations below.'));review(ex);show('feedback',true);setAction(state.index===total-1?'Finish practice':'Next exercise','Feedback stays available until you continue.');focus('feedback'); // Keep the passage available directly above feedback.
+ if($('feedback').getBoundingClientRect().top>window.innerHeight-180)$('feedback').scrollIntoView({block:'start'});announce(right?'Correct answer. All three explanations are available.':'Not quite. The correct heading and all three explanations are available.');}
+ function next(){if(state.phase!=='submitted')return;if(state.index+1<total){state.index++;loadExercise();window.scrollTo(0,0);focus('topic');announce(`Exercise ${state.index+1} of ${total}: ${current().topic}.`);}else{state.phase='complete';show('lesson',false);show('complete',true);$('completeMessage').textContent=`You have worked through all ${total} summaries.`;$('completeCount').textContent=`${total} / ${total} exercises completed`;progress();window.scrollTo(0,0);focus('complete');announce('Practice complete.');}}
+ $('action').addEventListener('click',()=>{switch(state.phase){case 'before':revealPassage();break;case 'reading':revealHeadings();break;case 'selecting':submit();break;case 'submitted':next();break;}});
+ $('restart').addEventListener('click',()=>{if(state.phase!=='complete')return;state.index=0;state.completed=0;loadExercise();window.scrollTo(0,0);focus('topic');announce('Practice restarted.');});
+ document.querySelector('.back').addEventListener('click',e=>{e.preventDefault();focus('passage',true);});
+ loadExercise();
+})();
+</script>
+</body>
+</html>
